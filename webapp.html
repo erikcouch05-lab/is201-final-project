@@ -1,0 +1,133 @@
+<!-- Erik Couch | Travel Budget & Packing Simulator | December 2026 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Budget & Packing Simulator</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef2f5;
+            color: #1f2933;
+            margin: 0;
+            padding: 20px;
+        }
+        .app-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-top: 0;
+            color: #0b4f6c;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        button {
+            background-color: #0b4f6c;
+            color: #ffffff;
+            font-weight: bold;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #083b52;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f9ff;
+            border-left: 4px solid #0b4f6c;
+            border-radius: 4px;
+            display: none;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0b4f6c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Travel Budget & Packing Simulator</h1>
+        <p>Plan your next trip's estimated cost and get a tailored packing checklist.</p>
+
+        <label for="destination">Destination Region:</label>
+        <select id="destination">
+            <option value="domestic">Domestic US (Road Trip / Flight)</option>
+            <option value="southamerica">South America (e.g., Argentina)</option>
+            <option value="europe">Europe</option>
+        </select>
+
+        <label for="days">Trip Length (Days):</label>
+        <input type="number" id="days" value="7" min="1" max="60">
+
+        <label for="style">Travel Style:</label>
+        <select id="style">
+            <option value="budget">Budget / Backpacking</option>
+            <option value="mid">Mid-Range</option>
+            <option value="comfort">Comfort / Premium</option>
+        </select>
+
+        <button onclick="calculateTrip()">Simulate Trip</button>
+
+        <div id="result" class="result-box"></div>
+
+        <a href="scratch.html" class="back-link">← Back to Travel Scratch Page</a>
+    </div>
+
+    <script>
+        function calculateTrip() {
+            const dest = document.getElementById('destination').value;
+            const days = parseInt(document.getElementById('days').value) || 1;
+            const style = document.getElementById('style').value;
+
+            const baseFlight = { domestic: 350, southamerica: 850, europe: 950 };
+            const dailyRate = {
+                domestic: { budget: 90, mid: 180, comfort: 320 },
+                southamerica: { budget: 55, mid: 110, comfort: 210 },
+                europe: { budget: 100, mid: 200, comfort: 350 }
+            };
+
+            const total = baseFlight[dest] + (days * dailyRate[dest][style]);
+
+            let packingTip = "Bring versatile layers, comfortable walking shoes, and a portable charger.";
+            if (dest === "southamerica") {
+                packingTip = "Pack a universal power adapter, Spanish phrasebook/offline maps, and layers for changing weather.";
+            } else if (dest === "europe") {
+                packingTip = "Pack a Type C/E/F adapter, compact daypack, and comfortable shoes for cobblestone streets.";
+            }
+
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                <h3>Estimated Trip Summary</h3>
+                <p><strong>Estimated Total Cost:</strong> $${total.toLocaleString()}</p>
+                <p><strong>Packing Recommendation:</strong> ${packingTip}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
