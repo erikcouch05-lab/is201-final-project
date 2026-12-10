@@ -1,9 +1,0 @@
-/* Custom CSS 1 for Professional Bootstrap Site */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.hero-section {
-    min-height: 55vh;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-}
