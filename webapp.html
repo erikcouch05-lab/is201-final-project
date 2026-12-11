@@ -1,10 +1,9 @@
-<!-- Erik Couch | Travel Budget Simulator (Web App) | December 2026 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Travel Budget Simulator | Web App</title>
+    <title>Top 50 Travel Budget & Country Guide</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,7 +12,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background-color: #f4f7f6;
             color: #222222;
             line-height: 1.6;
@@ -21,7 +20,7 @@
         }
 
         .container {
-            max-width: 820px;
+            max-width: 940px;
             margin: 0 auto;
             background: #ffffff;
             border-radius: 10px;
@@ -41,15 +40,11 @@
             margin-bottom: 8px;
         }
 
-        .nav-links {
-            font-size: 0.95rem;
-        }
-
         .nav-links a {
             color: #d8f3dc;
             text-decoration: none;
             margin: 0 8px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .nav-links a:hover {
@@ -62,8 +57,8 @@
 
         .controls {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
             margin-bottom: 25px;
         }
 
@@ -96,7 +91,7 @@
         .total-banner {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: baseline;
             border-bottom: 2px solid #cbd5e1;
             padding-bottom: 15px;
             margin-bottom: 20px;
@@ -107,6 +102,12 @@
         .total-banner h2 {
             font-size: 1.3rem;
             color: #1b4332;
+        }
+
+        .party-summary {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-top: 2px;
         }
 
         .total-amount {
@@ -142,6 +143,31 @@
             color: #1e293b;
         }
 
+        .country-intel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .intel-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .intel-box h3 {
+            font-size: 0.95rem;
+            color: #1b4332;
+            margin-bottom: 6px;
+        }
+
+        .intel-box p {
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
         .packing-tip {
             background-color: #d8f3dc;
             color: #1b4332;
@@ -152,10 +178,9 @@
     </style>
 </head>
 <body>
-
     <div class="container">
         <header>
-            <h1>Global Travel Budget Simulator</h1>
+            <h1>Top 50 Travel Budget & Country Guide</h1>
             <p class="nav-links">
                 <a href="index.html">Professional Site</a> |
                 <a href="scratch.html">Back to Travel Page</a>
@@ -165,21 +190,23 @@
         <div class="app-body">
             <div class="controls">
                 <div class="control-group">
-                    <label for="continent">Destination Continent</label>
-                    <select id="continent">
-                        <option value="north-america">North America</option>
-                        <option value="south-america">South America</option>
-                        <option value="europe">Europe</option>
-                        <option value="asia">Asia</option>
-                        <option value="africa">Africa</option>
-                        <option value="oceania">Australia / Oceania</option>
-                        <option value="antarctica">Antarctica</option>
-                    </select>
+                    <label for="country">Destination Country (Top 50)</label>
+                    <select id="country"></select>
                 </div>
 
                 <div class="control-group">
                     <label for="days">Trip Length (Days)</label>
                     <input type="number" id="days" min="1" max="60" value="7">
+                </div>
+
+                <div class="control-group">
+                    <label for="adults">Adults</label>
+                    <input type="number" id="adults" min="1" max="20" value="2">
+                </div>
+
+                <div class="control-group">
+                    <label for="children">Children</label>
+                    <input type="number" id="children" min="0" max="20" value="0">
                 </div>
 
                 <div class="control-group">
@@ -194,7 +221,10 @@
 
             <div class="results-card">
                 <div class="total-banner">
-                    <h2>Estimated Trip Total</h2>
+                    <div>
+                        <h2 id="country-title">Estimated Total: France</h2>
+                        <p class="party-summary" id="party-summary">2 Adults, 0 Children / 7 Days</p>
+                    </div>
                     <div class="total-amount" id="total-cost">$0</div>
                 </div>
 
@@ -217,106 +247,159 @@
                     </div>
                 </div>
 
+                <div class="country-intel">
+                    <div class="intel-box">
+                        <h3>Safety / Danger Level</h3>
+                        <p id="safety-info">-</p>
+                    </div>
+                    <div class="intel-box">
+                        <h3>Ease of Access from the US</h3>
+                        <p id="access-info">-</p>
+                    </div>
+                    <div class="intel-box">
+                        <h3>Landmarks & Historical Sites</h3>
+                        <p id="landmarks-info">-</p>
+                    </div>
+                </div>
+
                 <div class="packing-tip" id="packing-tip">
-                    <strong>Packing & Planning Tip:</strong> Select your options above to see a tailored recommendation.
+                    <strong>Travel & Packing Tip:</strong> Select a country above to view tailored guidance.
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const continentData = {
-            "north-america": {
-                flight: 450,
-                dailyLodging: 110,
-                dailyFood: 55,
-                dailyOther: 45,
-                tip: "Book domestic or regional flights early and pack layers if visiting mountain or coastal regions."
-            },
-            "south-america": {
-                flight: 750,
-                dailyLodging: 65,
-                dailyFood: 35,
-                dailyOther: 35,
-                tip: "Bring a universal power adapter, comfortable walking shoes, and a light rain jacket for sudden weather shifts."
-            },
-            "europe": {
-                flight: 850,
-                dailyLodging: 130,
-                dailyFood: 65,
-                dailyOther: 55,
-                tip: "Pack compactly for cobblestone streets and train travel, and reserve major museum tickets in advance."
-            },
-            "asia": {
-                flight: 1050,
-                dailyLodging: 70,
-                dailyFood: 35,
-                dailyOther: 40,
-                tip: "Carry some local cash for street food and markets, and pack breathable clothing for humid climates."
-            },
-            "africa": {
-                flight: 1200,
-                dailyLodging: 95,
-                dailyFood: 45,
-                dailyOther: 65,
-                tip: "Pack neutral-toned, lightweight clothing, sun protection, and check any required vaccinations ahead of time."
-            },
-            "oceania": {
-                flight: 1350,
-                dailyLodging: 125,
-                dailyFood: 65,
-                dailyOther: 60,
-                tip: "Prepare for a long-haul flight, pack reef-safe sunscreen, and plan internal flights if covering large distances."
-            },
-            "antarctica": {
-                flight: 2200,
-                dailyLodging: 450,
-                dailyFood: 120,
-                dailyOther: 250,
-                tip: "Most expeditions depart from Ushuaia, Argentina—pack thermal base layers, waterproof outer shells, and polarized sunglasses."
-            }
-        };
+        const countries = [
+            { name: "Argentina", flight: 850, lodging: 75, food: 35, other: 40, safety: "Low to Moderate - Safe in tourist hubs; stay alert for petty theft in Buenos Aires.", access: "Easy - Direct overnight flights from Miami, Atlanta, Houston, and New York.", landmarks: "Iguazu Falls, Perito Moreno Glacier, Plaza de Mayo, and Rosario Flag Memorial.", tip: "Pack layers for shifting weather and keep digital copies of travel documents." },
+            { name: "Australia", flight: 1350, lodging: 140, food: 65, other: 65, safety: "Very Low - High infrastructure standards and safe major cities.", access: "Moderate - Long-haul direct flights from US West Coast hubs to Sydney and Melbourne.", landmarks: "Sydney Opera House, Great Barrier Reef, Uluru, and Great Ocean Road.", tip: "Pack reef-safe sunscreen, plan for jet lag, and book internal flights early." },
+            { name: "Austria", flight: 850, lodging: 135, food: 60, other: 55, safety: "Very Low - One of the safest destinations in Europe.", access: "Easy - Direct flights from major US hubs to Vienna or 1-stop connections.", landmarks: "Schonbrunn Palace, St. Stephen Cathedral, Salzburg Old Town, and Hallstatt.", tip: "Use regional and high-speed trains and bring comfortable walking shoes." },
+            { name: "Belgium", flight: 820, lodging: 130, food: 60, other: 50, safety: "Low - Safe overall; watch belongings around busy Brussels stations.", access: "Very Easy - Direct flights from New York, Washington D.C., and Chicago to Brussels.", landmarks: "Grand Place, Bruges Medieval Center, Gravensteen Castle, and Waterloo.", tip: "Pack a light rain jacket and move between cities easily by train." },
+            { name: "Brazil", flight: 820, lodging: 80, food: 40, other: 45, safety: "Moderate - Stick to well-traveled neighborhoods and avoid flashing valuables.", access: "Easy - Direct flights from Atlanta, Miami, Houston, and New York.", landmarks: "Christ the Redeemer, Sugarloaf Mountain, Iguazu Falls, and Ouro Preto.", tip: "Use rideshare apps at night and carry minimal cash." },
+            { name: "Canada", flight: 380, lodging: 130, food: 60, other: 50, safety: "Very Low - Safe cities and well-maintained national parks.", access: "Very Easy - Frequent direct flights from US airports or cross-border driving.", landmarks: "Banff and Lake Louise, CN Tower, Old Quebec City, and Niagara Falls.", tip: "Pack warm layers outside summer and reserve park shuttles early." },
+            { name: "Chile", flight: 880, lodging: 90, food: 45, other: 50, safety: "Low to Moderate - Safe overall; stay alert in crowded areas of Santiago.", access: "Easy - Direct overnight flights from Miami, Atlanta, Houston, and Dallas.", landmarks: "Torres del Paine, Atacama Desert, Easter Island, and Valparaiso Hills.", tip: "Pack for wide temperature swings between desert, coast, and mountains." },
+            { name: "China", flight: 1150, lodging: 85, food: 35, other: 45, safety: "Very Low - Low violent crime in major destinations.", access: "Moderate - Long-haul direct flights from US hubs; verify visa rules early.", landmarks: "Great Wall of China, Forbidden City, Terracotta Army, and Zhangjiajie.", tip: "Set up mobile payments ahead of time and download offline translation tools." },
+            { name: "Colombia", flight: 480, lodging: 65, food: 30, other: 35, safety: "Moderate - Major tourist zones in Medellin, Cartagena, and Bogota are popular; stay alert.", access: "Very Easy - Direct flights from Miami, Fort Lauderdale, Atlanta, and New York.", landmarks: "Cartagena Walled City, Ciudad Perdida, Coffee Region, and Salt Cathedral.", tip: "Use authorized taxis or rideshares and pack light clothes for coastal humidity." },
+            { name: "Costa Rica", flight: 450, lodging: 105, food: 45, other: 60, safety: "Low to Moderate - Very tourist-friendly; keep valuables secure at beaches.", access: "Very Easy - Direct flights from major US hubs to San Jose and Liberia.", landmarks: "Arenal Volcano, Manuel Antonio, Monteverde Cloud Forest, and Tortuguero.", tip: "Pack insect repellent, quick-dry clothing, and sturdy hiking sandals." },
+            { name: "Croatia", flight: 900, lodging: 115, food: 50, other: 50, safety: "Very Low - Very safe along the coast and inland.", access: "Moderate - Seasonal direct flights or 1-stop connections via Europe.", landmarks: "Dubrovnik City Walls, Diocletian Palace, Plitvice Lakes, and Pula Arena.", tip: "Bring water shoes for rocky beaches and book ferries early in summer." },
+            { name: "Czechia", flight: 840, lodging: 95, food: 40, other: 40, safety: "Very Low - Safe cities; watch for pickpockets on crowded trams.", access: "Easy - Seasonal direct flights or 1-stop connections via major European hubs.", landmarks: "Prague Castle, Charles Bridge, Old Town Square, and Cesky Krumlov.", tip: "Use public trams in Prague and withdraw cash from reputable bank ATMs." },
+            { name: "Denmark", flight: 860, lodging: 155, food: 75, other: 60, safety: "Very Low - Consistently among the safest countries in the world.", access: "Easy - Direct flights from New York, Chicago, and San Francisco to Copenhagen.", landmarks: "Nyhavn, Tivoli Gardens, Kronborg Castle, and Roskilde Cathedral.", tip: "Explore Copenhagen by bike or metro and expect card payments almost everywhere." },
+            { name: "Dominican Republic", flight: 430, lodging: 115, food: 45, other: 45, safety: "Low to Moderate - Resort areas are well-secured; use standard caution in cities.", access: "Very Easy - Frequent direct flights from US East Coast and Midwest airports.", landmarks: "Zona Colonial, Punta Cana beaches, Saona Island, and Altos de Chavon.", tip: "Pack reef-safe sunscreen and drink bottled or filtered water." },
+            { name: "Egypt", flight: 1050, lodging: 70, food: 25, other: 50, safety: "Moderate - Major sites have strong security; book vetted guides for smooth logistics.", access: "Moderate - Direct flights from New York and Washington D.C. to Cairo.", landmarks: "Pyramids of Giza, Valley of the Kings, Karnak Temple, and Abu Simbel.", tip: "Carry small local bills for tips, stay hydrated, and wear breathable clothing." },
+            { name: "France", flight: 850, lodging: 145, food: 70, other: 55, safety: "Low - Safe overall; watch for pickpockets near major Paris landmarks and transit.", access: "Very Easy - Direct flights from major US hubs to Paris, Nice, and Lyon.", landmarks: "Eiffel Tower, Louvre Museum, Palace of Versailles, and Mont-Saint-Michel.", tip: "Book major museum and monument tickets in advance and use high-speed trains." },
+            { name: "Germany", flight: 830, lodging: 120, food: 55, other: 50, safety: "Very Low - Reliable transit and safe urban centers.", access: "Very Easy - Direct flights from US hubs to Frankfurt, Munich, and Berlin.", landmarks: "Neuschwanstein Castle, Brandenburg Gate, Cologne Cathedral, and the Rhine Valley.", tip: "Carry some cash for smaller shops and use regional rail passes." },
+            { name: "Greece", flight: 920, lodging: 120, food: 50, other: 50, safety: "Very Low - Safe cities and islands; watch belongings on busy transit.", access: "Easy - Direct seasonal flights to Athens or 1-stop connections via Europe.", landmarks: "Acropolis and Parthenon, Delphi, Meteora Monasteries, and Santorini.", tip: "Wear comfortable shoes for ancient stone steps and book island ferries early." },
+            { name: "Hungary", flight: 860, lodging: 85, food: 35, other: 40, safety: "Very Low - Safe for walking in central Budapest.", access: "Moderate - 1-stop flights via major European hubs.", landmarks: "Hungarian Parliament, Buda Castle, Fisherman Bastion, and Szechenyi Baths.", tip: "Pack swimwear for Budapest historic thermal baths." },
+            { name: "Iceland", flight: 680, lodging: 185, food: 85, other: 75, safety: "Very Low - Extremely safe with very low crime.", access: "Very Easy - Short direct flights from US East Coast and Midwest hubs.", landmarks: "Golden Circle, Blue Lagoon, Jokulsarlon Glacier Lagoon, and Hallgrimskirkja.", tip: "Pack waterproof outer layers year-round and check road conditions daily." },
+            { name: "India", flight: 1100, lodging: 65, food: 25, other: 35, safety: "Moderate - Tourist circuits are busy; use vetted transport and watch for scams.", access: "Moderate - Direct flights from major US hubs to Delhi and Mumbai.", landmarks: "Taj Mahal, Amber Fort, Red Fort, and Varanasi Ghats.", tip: "Apply for an e-Visa early, drink sealed bottled water, and dress modestly at temples." },
+            { name: "Indonesia", flight: 1200, lodging: 65, food: 25, other: 35, safety: "Low - Bali and cultural centers are welcoming; stay cautious in heavy traffic.", access: "Moderate - 1-stop flights via Singapore, Tokyo, Doha, or Taipei.", landmarks: "Borobudur Temple, Prambanan, Uluwatu Temple, and Komodo National Park.", tip: "Pack light breathable clothes and carry cash for small island ferries." },
+            { name: "Ireland", flight: 720, lodging: 140, food: 65, other: 55, safety: "Very Low - Welcoming and safe across cities and countryside.", access: "Very Easy - Direct flights from many US hubs to Dublin and Shannon.", landmarks: "Cliffs of Moher, Trinity College, Ring of Kerry, and Blarney Castle.", tip: "Bring a rain jacket and book rental cars early for coastal drives." },
+            { name: "Italy", flight: 900, lodging: 145, food: 65, other: 60, safety: "Low - Safe overall; watch for pickpockets around stations and crowded squares.", access: "Very Easy - Direct flights from major US hubs to Rome, Milan, and Venice.", landmarks: "Colosseum, Roman Forum, Vatican City, Florence Duomo, and Pompeii.", tip: "Book Colosseum and Vatican entry slots early and validate train tickets before boarding." },
+            { name: "Japan", flight: 1150, lodging: 115, food: 45, other: 55, safety: "Very Low - One of the safest countries in the world for travelers.", access: "Easy - Direct flights from major US hubs to Tokyo.", landmarks: "Fushimi Inari Shrine, Mount Fuji, Hiroshima Peace Memorial, and Senso-ji.", tip: "Use a transit IC card for subways and convenience stores and pack comfortable shoes." },
+            { name: "Jordan", flight: 1050, lodging: 90, food: 35, other: 55, safety: "Low to Moderate - Welcoming to tourists; check regional news before travel.", access: "Moderate - Direct flights from New York, Chicago, and Washington D.C. to Amman.", landmarks: "Petra, Wadi Rum, Dead Sea, and Jerash Roman Ruins.", tip: "Check entry pass options ahead of time and bring sun protection for desert sites." },
+            { name: "Malaysia", flight: 1150, lodging: 65, food: 25, other: 35, safety: "Low - Safe cities and islands with great food culture.", access: "Moderate - 1-stop flights via Singapore, Tokyo, Doha, or Taipei.", landmarks: "Petronas Twin Towers, Batu Caves, George Town, and Mount Kinabalu.", tip: "Pack light clothing for tropical humidity and visit local hawker centers." },
+            { name: "Mexico", flight: 420, lodging: 85, food: 35, other: 40, safety: "Moderate - Resort areas and major city neighborhoods are popular; check regional advisories.", access: "Very Easy - Frequent direct flights from US airports.", landmarks: "Chichen Itza, Teotihuacan Pyramids, Chapultepec Castle, and Tulum Ruins.", tip: "Use authorized airport transport or rideshares and drink bottled water." },
+            { name: "Morocco", flight: 900, lodging: 75, food: 30, other: 40, safety: "Low to Moderate - Medinas are lively; use reputable guides in dense old quarters.", access: "Easy - Direct flights from New York, Washington D.C., and Miami.", landmarks: "Marrakech Medina, Fes el-Bali, Sahara Desert, and Hassan II Mosque.", tip: "Carry local cash for markets and dress respectfully outside beach areas." },
+            { name: "Netherlands", flight: 820, lodging: 145, food: 65, other: 55, safety: "Very Low - Safe, walkable, and easy to navigate.", access: "Very Easy - Direct flights from many US hubs to Amsterdam.", landmarks: "Anne Frank House, Rijksmuseum, Van Gogh Museum, and Kinderdijk Windmills.", tip: "Reserve popular museum tickets early and watch out for bicycle lanes." },
+            { name: "New Zealand", flight: 1400, lodging: 135, food: 65, other: 65, safety: "Very Low - Safe with strong outdoor and adventure infrastructure.", access: "Moderate - Direct flights from major US hubs to Auckland.", landmarks: "Milford Sound, Hobbiton, Tongariro Alpine Crossing, and Queenstown.", tip: "Pack layers for changing mountain weather and check travel authorization requirements." },
+            { name: "Norway", flight: 880, lodging: 165, food: 85, other: 70, safety: "Very Low - Very safe cities and scenic fjords.", access: "Easy - Direct seasonal flights or 1-stop connections to Oslo.", landmarks: "Geirangerfjord, Bryggen, Viking Ship Museum, and Lofoten Islands.", tip: "Bring a waterproof outer layer and plan ahead for ferry and train routes." },
+            { name: "Peru", flight: 720, lodging: 70, food: 30, other: 45, safety: "Low to Moderate - Safe along main tourist routes; watch belongings in cities.", access: "Easy - Direct flights from Miami, Atlanta, Houston, and New York to Lima.", landmarks: "Machu Picchu, Sacred Valley, Cusco Historic Center, and Rainbow Mountain.", tip: "Give yourself time to adjust to high altitude in Cusco and the Sacred Valley." },
+            { name: "Philippines", flight: 1150, lodging: 65, food: 25, other: 40, safety: "Low to Moderate - Island destinations are welcoming; check regional advisories.", access: "Moderate - Direct flights from US West Coast hubs or 1-stop via East Asia.", landmarks: "El Nido and Coron, Chocolate Hills, Banaue Rice Terraces, and Intramuros.", tip: "Pack reef-safe sunscreen, dry bags for boat trips, and cash for smaller islands." },
+            { name: "Poland", flight: 840, lodging: 80, food: 35, other: 35, safety: "Very Low - Safe cities with strong value for travelers.", access: "Easy - Direct flights from US hubs to Warsaw and Krakow.", landmarks: "Wawel Castle, Auschwitz-Birkenau Memorial, Wieliczka Salt Mine, and Gdansk.", tip: "Use intercity trains between major cities and pack layers for cooler seasons." },
+            { name: "Portugal", flight: 780, lodging: 115, food: 50, other: 45, safety: "Very Low - Safe and welcoming across cities and coasts.", access: "Very Easy - Direct flights from US East Coast hubs to Lisbon and Porto.", landmarks: "Belem Tower, Pena Palace, Douro Valley, and Algarve Sea Caves.", tip: "Wear sturdy shoes for hilly, tiled streets in Lisbon and Porto." },
+            { name: "Saudi Arabia", flight: 1100, lodging: 115, food: 45, other: 55, safety: "Low - Safe for tourists with modern infrastructure in major centers.", access: "Moderate - Direct flights from major US hubs to Riyadh and Jeddah.", landmarks: "AlUla and Hegra, Diriyah, Edge of the World, and Historic Jeddah.", tip: "Check e-Visa requirements early and dress modestly in public spaces." },
+            { name: "Singapore", flight: 1200, lodging: 155, food: 45, other: 55, safety: "Very Low - Clean, orderly, and safe at all hours.", access: "Easy - Direct long-haul flights from New York, Newark, San Francisco, and Los Angeles.", landmarks: "Marina Bay Sands, Gardens by the Bay, Sentosa Island, and Chinatown.", tip: "Try local hawker centers for meals and pack light clothes for warm weather." },
+            { name: "South Africa", flight: 1250, lodging: 90, food: 35, other: 60, safety: "Moderate - Safari parks and main tourist areas are popular; use caution after dark in cities.", access: "Moderate - Direct flights from Atlanta and Newark to Johannesburg and Cape Town.", landmarks: "Table Mountain, Kruger National Park, Robben Island, and Cape of Good Hope.", tip: "Book safari stays early and use vetted transport or rideshares in cities." },
+            { name: "South Korea", flight: 1100, lodging: 100, food: 40, other: 45, safety: "Very Low - Safe cities with fast transit and easy navigation.", access: "Easy - Direct flights from major US hubs to Seoul.", landmarks: "Gyeongbokgung Palace, Bukchon Hanok Village, DMZ, and Jeju Island.", tip: "Download a local transit or mapping app and use transit cards on buses and subways." },
+            { name: "Spain", flight: 840, lodging: 125, food: 55, other: 50, safety: "Low - Safe overall; watch belongings in busy tourist areas and metro lines.", access: "Very Easy - Direct flights from major US hubs to Madrid and Barcelona.", landmarks: "Sagrada Familia, Alhambra, Prado Museum, and Plaza de Espana.", tip: "Book popular attractions ahead of time and use high-speed rail between cities." },
+            { name: "Sweden", flight: 860, lodging: 145, food: 70, other: 55, safety: "Very Low - Safe, clean, and easy to get around.", access: "Easy - Direct flights from New York and Chicago to Stockholm.", landmarks: "Vasa Museum, Gamla Stan, Drottningholm Palace, and Stockholm Archipelago.", tip: "Bring a card with no foreign transaction fees since most places are cashless." },
+            { name: "Switzerland", flight: 900, lodging: 195, food: 85, other: 80, safety: "Very Low - Safe cities and mountain towns with reliable transit.", access: "Easy - Direct flights from major US hubs to Zurich and Geneva.", landmarks: "Matterhorn, Jungfraujoch, Lake Geneva, and Chapel Bridge.", tip: "Compare rail passes or half-fare cards if taking multiple mountain trains." },
+            { name: "Taiwan", flight: 1100, lodging: 85, food: 30, other: 35, safety: "Very Low - Welcoming and safe for travelers.", access: "Easy - Direct flights from major US hubs to Taipei.", landmarks: "Taipei 101, Taroko Gorge, Jiufen Old Street, and National Palace Museum.", tip: "Get a reloadable transit card for trains and night markets." },
+            { name: "Tanzania", flight: 1300, lodging: 110, food: 40, other: 85, safety: "Low to Moderate - Safari circuits and Zanzibar are well-traveled; use reputable operators.", access: "Moderate - 1-stop flights via European or Middle Eastern hubs to Kilimanjaro.", landmarks: "Serengeti National Park, Ngorongoro Crater, Mount Kilimanjaro, and Zanzibar.", tip: "Pack neutral layers, check health/vaccine guidance early, and bring cash for park fees." },
+            { name: "Thailand", flight: 1050, lodging: 60, food: 25, other: 35, safety: "Low - Tourist-friendly; watch for minor transport or rental scams.", access: "Moderate - 1-stop flights via East Asia or the Middle East to Bangkok.", landmarks: "Grand Palace, Wat Arun, Chiang Mai Old City, and Phi Phi Islands.", tip: "Carry local cash for street food and dress modestly when visiting temples." },
+            { name: "Turkey", flight: 920, lodging: 85, food: 35, other: 45, safety: "Low to Moderate - Istanbul and Cappadocia are major hubs; check regional advisories.", access: "Easy - Direct flights from major US hubs to Istanbul.", landmarks: "Hagia Sophia, Topkapi Palace, Cappadocia, and Ephesus.", tip: "Book popular tours early and carry local currency for markets." },
+            { name: "United Arab Emirates", flight: 1050, lodging: 145, food: 60, other: 65, safety: "Very Low - Safe with modern infrastructure in major cities.", access: "Easy - Direct flights from major US hubs to Dubai and Abu Dhabi.", landmarks: "Burj Khalifa, Sheikh Zayed Grand Mosque, Louvre Abu Dhabi, and Al Fahidi.", tip: "Plan outdoor sightseeing during cooler months and respect local dress guidelines." },
+            { name: "United Kingdom", flight: 780, lodging: 155, food: 65, other: 55, safety: "Very Low - Safe cities and countryside; stay alert on busy transit.", access: "Very Easy - Direct flights from many US cities to London, Manchester, and Edinburgh.", landmarks: "Tower of London, British Museum, Stonehenge, and Edinburgh Castle.", tip: "Use contactless payment on city transit and pack a compact umbrella." },
+            { name: "United States", flight: 380, lodging: 145, food: 65, other: 55, safety: "Low - Standard urban awareness in cities; safe national parks.", access: "Domestic - Direct flights nationwide and wide highway access.", landmarks: "Grand Canyon, Yellowstone, Statue of Liberty, and Washington D.C. monuments.", tip: "Reserve national park passes and timed-entry tickets ahead of peak travel dates." },
+            { name: "Vietnam", flight: 1080, lodging: 55, food: 20, other: 30, safety: "Low - Welcoming and affordable; stay alert near busy city traffic.", access: "Moderate - 1-stop flights via East Asia or Middle Eastern hubs.", landmarks: "Ha Long Bay, Hoi An Ancient Town, Imperial City of Hue, and Cu Chi Tunnels.", tip: "Check e-Visa rules in advance and use rideshare apps for city trips." }
+        ];
 
         const styleMultipliers = {
-            "budget": { flight: 0.85, daily: 0.65 },
-            "midrange": { flight: 1.0, daily: 1.0 },
-            "luxury": { flight: 1.75, daily: 2.1 }
+            budget: { flight: 0.85, daily: 0.65 },
+            midrange: { flight: 1.0, daily: 1.0 },
+            luxury: { flight: 1.75, daily: 2.1 }
         };
 
-        const continentEl = document.getElementById("continent");
+        const countryEl = document.getElementById("country");
         const daysEl = document.getElementById("days");
+        const adultsEl = document.getElementById("adults");
+        const childrenEl = document.getElementById("children");
         const styleEl = document.getElementById("style");
 
+        countries.sort((a, b) => a.name.localeCompare(b.name)).forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item.name;
+            opt.textContent = item.name;
+            if (item.name === "France") opt.selected = true;
+            countryEl.appendChild(opt);
+        });
+
         function updateBudget() {
-            const continent = continentEl.value;
+            const selectedName = countryEl.value;
+            const base = countries.find((c) => c.name === selectedName) || countries[0];
+
             let days = parseInt(daysEl.value, 10);
             if (isNaN(days) || days < 1) days = 1;
             if (days > 60) days = 60;
 
+            let adults = parseInt(adultsEl.value, 10);
+            if (isNaN(adults) || adults < 1) adults = 1;
+            if (adults > 20) adults = 20;
+
+            let children = parseInt(childrenEl.value, 10);
+            if (isNaN(children) || children < 0) children = 0;
+            if (children > 20) children = 20;
+
             const style = styleEl.value;
-            const base = continentData[continent];
             const mult = styleMultipliers[style];
 
-            const flights = Math.round(base.flight * mult.flight);
-            const lodging = Math.round(base.dailyLodging * mult.daily * days);
-            const food = Math.round(base.dailyFood * mult.daily * days);
-            const other = Math.round(base.dailyOther * mult.daily * days);
+            const passengerFlightUnits = adults + (children * 0.75);
+            const flights = Math.round(base.flight * mult.flight * passengerFlightUnits);
+
+            const totalTravelers = adults + children;
+            const roomUnits = totalTravelers <= 2 ? 1 : 1 + ((totalTravelers - 2) * 0.55);
+            const lodging = Math.round(base.lodging * mult.daily * roomUnits * days);
+
+            const dailyPersonUnits = adults + (children * 0.6);
+            const food = Math.round(base.food * mult.daily * dailyPersonUnits * days);
+            const other = Math.round(base.other * mult.daily * dailyPersonUnits * days);
             const total = flights + lodging + food + other;
+
+            const adultLabel = adults === 1 ? "1 Adult" : `${adults} Adults`;
+            const childLabel = children === 1 ? "1 Child" : `${children} Children`;
+            const dayLabel = days === 1 ? "1 Day" : `${days} Days`;
+
+            document.getElementById("country-title").textContent = `Estimated Total: ${base.name}`;
+            document.getElementById("party-summary").textContent = `${adultLabel}, ${childLabel} / ${dayLabel}`;
 
             document.getElementById("flight-cost").textContent = "$" + flights.toLocaleString();
             document.getElementById("lodging-cost").textContent = "$" + lodging.toLocaleString();
             document.getElementById("food-cost").textContent = "$" + food.toLocaleString();
             document.getElementById("other-cost").textContent = "$" + other.toLocaleString();
             document.getElementById("total-cost").textContent = "$" + total.toLocaleString();
-            document.getElementById("packing-tip").innerHTML = "<strong>Packing & Planning Tip:</strong> " + base.tip;
+
+            document.getElementById("safety-info").textContent = base.safety;
+            document.getElementById("access-info").textContent = base.access;
+            document.getElementById("landmarks-info").textContent = base.landmarks;
+            document.getElementById("packing-tip").innerHTML = "<strong>Travel & Packing Tip:</strong> " + base.tip;
         }
 
-        continentEl.addEventListener("change", updateBudget);
-        daysEl.addEventListener("input", updateBudget);
-        styleEl.addEventListener("change", updateBudget);
+        [countryEl, daysEl, adultsEl, childrenEl, styleEl].forEach((el) => {
+            el.addEventListener("input", updateBudget);
+            el.addEventListener("change", updateBudget);
+        });
 
         updateBudget();
     </script>
-
 </body>
 </html>
